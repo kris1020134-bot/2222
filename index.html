@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>高中期末專題 - AI 智慧導航</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto+Sans+TC', sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        #snow-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+        }
+
+        .bright-gradient-text {
+            background: linear-gradient(to right, #00f2fe, #4facfe, #00f2fe);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 900;
+        }
+
+        .btn-download {
+            background: linear-gradient(45deg, #ff00cc, #3333ff);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-download:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(255, 0, 204, 0.6);
+        }
+
+        section {
+            position: relative;
+            z-index: 10;
+        }
+
+        /* 動畫效果 */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 1s ease-out forwards;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="snow-canvas"></canvas>
+
+    <header class="min-h-screen flex flex-col items-center justify-center text-center p-6">
+        <div class="animate-fade-in">
+            <h1 class="text-6xl md:text-8xl mb-4 bright-gradient-text">AI 智慧導航</h1>
+            <p class="text-xl md:text-2xl mb-8 font-light opacity-90">未來城市通行證：基於深度學習的動態路網優化</p>
+            <div class="flex gap-4 justify-center">
+                <a href="#intro" class="px-8 py-3 bg-white text-indigo-700 font-bold rounded-full hover:bg-opacity-90 transition">探索專案</a>
+                <button onclick="downloadFile()" class="px-8 py-3 btn-download text-white font-bold rounded-full">
+                    下載專案執行檔
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-6 py-20">
+        <!-- 主題介紹 -->
+        <section id="intro" class="glass-card p-10 mb-20 animate-fade-in">
+            <h2 class="text-4xl font-bold mb-6 border-b-4 border-pink-500 inline-block">專題起源</h2>
+            <p class="text-lg leading-relaxed mb-6">
+                隨著城市化進程加速，交通擁堵成為現代都市人的日常噩夢。我們作為高中生研究團隊，思考著：是否能利用人工智慧（AI）與大數據預測，不僅是找到「最短路徑」，而是找到「最聰明的路徑」？
+            </p>
+            <div class="grid md:grid-cols-3 gap-6 mt-10">
+                <div class="p-6 bg-white bg-opacity-10 rounded-xl text-center">
+                    <div class="text-4xl mb-3">🚀</div>
+                    <h3 class="text-xl font-bold mb-2">動態感知</h3>
+                    <p class="text-sm opacity-80">即時分析全城交通流量與路口監視畫面。</p>
+                </div>
+                <div class="p-6 bg-white bg-opacity-10 rounded-xl text-center">
+                    <div class="text-4xl mb-3">🧠</div>
+                    <h3 class="text-xl font-bold mb-2">AI 預測</h3>
+                    <p class="text-sm opacity-80">利用 RNN 神經網路預測未來 15 分鐘的擁堵機率。</p>
+                </div>
+                <div class="p-6 bg-white bg-opacity-10 rounded-xl text-center">
+                    <div class="text-4xl mb-3">⚡</div>
+                    <h3 class="text-xl font-bold mb-2">極速響應</h3>
+                    <p class="text-sm opacity-80">在毫秒內重新規劃路徑，避開突發車禍路段。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 技術架構 -->
+        <section class="mb-20">
+            <div class="flex flex-col md:flex-row items-center gap-10">
+                <div class="md:w-1/2">
+                    <h2 class="text-4xl font-bold mb-6 bright-gradient-text">技術核心架構</h2>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <span class="bg-pink-500 rounded-full p-1 mr-3 mt-1"></span>
+                            <span><strong>前端介面：</strong> 使用 React 搭配 Mapbox GL JS 進行地圖渲染。</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="bg-blue-500 rounded-full p-1 mr-3 mt-1"></span>
+                            <span><strong>後端引擎：</strong> Python FastAPI 處理複雜的權重路徑運算。</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="bg-green-500 rounded-full p-1 mr-3 mt-1"></span>
+                            <span><strong>資料訓練：</strong> 採用 Kaggle 開源交通數據集進行模擬。</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="md:w-1/2 glass-card p-4 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&q=80&w=800" alt="[AI 技術示意圖]" class="rounded-lg shadow-2xl opacity-80 hover:scale-105 transition duration-500">
+                </div>
+            </div>
+        </section>
+
+        <!-- 下載區塊 -->
+        <section class="text-center py-20 glass-card bg-gradient-to-r from-purple-900 to-indigo-900">
+            <h2 class="text-4xl font-black mb-6">準備好體驗未來了嗎？</h2>
+            <p class="mb-10 text-xl opacity-80">點擊下方按鈕下載專案演示執行檔 (Windows/macOS)</p>
+            <button onclick="downloadFile()" class="px-12 py-5 btn-download text-2xl font-black rounded-full shadow-lg">
+                立即下載專案 (.zip)
+            </button>
+            <p class="mt-6 text-sm opacity-50 font-mono">* 檔案大小：42.5 MB | 版本：v1.0.4-Beta</p>
+        </section>
+    </main>
+
+    <footer class="text-center py-10 opacity-70 text-sm">
+        <p>© 2024 高中期末專題小組：AI 領航者. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // 下雪背景邏輯
+        const canvas = document.getElementById('snow-canvas');
+        const ctx = canvas.getContext('2d');
+        let width, height, snowflakes;
+
+        function initSnow() {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            canvas.width = width;
+            canvas.height = height;
+            snowflakes = [];
+            for (let i = 0; i < 150; i++) {
+                snowflakes.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    r: Math.random() * 4 + 1,
+                    d: Math.random() * 1, // 密度
+                    speed: Math.random() * 1 + 0.5
+                });
+            }
+        }
+
+        function drawSnow() {
+            ctx.clearRect(0, 0, width, height);
+            ctx.fillStyle = "rgba(255, 255, 255, 0.8)";
+            ctx.beginPath();
+            for (let i = 0; i < snowflakes.length; i++) {
+                let p = snowflakes[i];
+                ctx.moveTo(p.x, p.y);
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2, true);
+            }
+            ctx.fill();
+            updateSnow();
+        }
+
+        function updateSnow() {
+            for (let i = 0; i < snowflakes.length; i++) {
+                let p = snowflakes[i];
+                p.y += p.speed;
+                p.x += Math.sin(p.y / 50);
+
+                if (p.y > height) {
+                    snowflakes[i] = { x: Math.random() * width, y: -10, r: p.r, d: p.d, speed: p.speed };
+                }
+            }
+        }
+
+        function animate() {
+            drawSnow();
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', initSnow);
+        initSnow();
+        animate();
+
+        // 模擬下載功能
+        function downloadFile() {
+            const message = document.createElement('div');
+            message.style.position = 'fixed';
+            message.style.top = '20px';
+            message.style.left = '50%';
+            message.style.transform = 'translateX(-50%)';
+            message.style.background = '#00C851';
+            message.style.color = 'white';
+            message.style.padding = '15px 30px';
+            message.style.borderRadius = '50px';
+            message.style.zIndex = '1000';
+            message.style.boxShadow = '0 4px 15px rgba(0,0,0,0.3)';
+            message.innerText = '🚀 專案檔案準備中，下載即將開始...';
+            
+            document.body.appendChild(message);
+            
+            setTimeout(() => {
+                message.style.opacity = '0';
+                message.style.transition = 'opacity 0.5s';
+                setTimeout(() => message.remove(), 500);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
